@@ -1,0 +1,30 @@
+import tkinter as tk
+janela=tk.Tk()
+janela.title("Aceleração")
+janela.geometry("400x400")
+
+
+vi=tk.Entry()
+vf=tk.Entry(janela)
+t=tk.Entry(janela)
+vi.pack()
+vf.pack()
+t.pack()
+def aceleracao(vi:float,vf:float, t:float):
+    vi=float(vi.get())
+    vf=float(vf.get())
+    t=float(t.get())
+    ac=((2*vf)- vi)/t
+    tk.Label(janela,text=f"A aceleração é: {ac}").pack()
+
+
+
+
+tk.Button(janela,text="Realizar o cálculo da aceleração",cursor="hand2", bg="lightpink",command=lambda: aceleracao(vi, vf, t)).pack()
+janela.mainloop()
+
+ 
+vi=float(input("Digite a velocidade inicial:"))
+vf=float(input("Digite a velocidade final:"))
+t=float(input("Digite o tempo:"))
+print(aceleracao(vi,vf, t))
